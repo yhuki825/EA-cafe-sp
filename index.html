@@ -1,0 +1,1370 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="EAカフェは、SNSを通じて企業や個人事業主の想いを価値に変えるSNSコンサルティング・パートナーです。" />
+  <title>EAカフェ｜SNSコンサルティング</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Old+Mincho:wght@600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /*
+      Design Philosophy: Japanese Craft Modernism for EA CAFE.
+      This file uses warm paper textures, deep roasted brown, quiet editorial spacing,
+      fine rules, gentle steam-line motifs, and restrained micro-interactions.
+      Decision filter: Does this choice reinforce calm craftsmanship, approachability,
+      and strategic trust—or dilute it?
+    */
+
+    :root {
+      --paper: #f8f2e8;
+      --paper-deep: #efe4d3;
+      --ink: #211813;
+      --muted: #6f5d4f;
+      --line: rgba(60, 42, 30, 0.16);
+      --espresso: #3a2318;
+      --espresso-2: #1d130f;
+      --amber: #b5793a;
+      --amber-soft: #e8c79f;
+      --white: #fffaf2;
+      --shadow: 0 24px 70px rgba(47, 31, 19, 0.16);
+      --soft-shadow: 0 14px 34px rgba(47, 31, 19, 0.10);
+      --radius-sm: 14px;
+      --radius-md: 24px;
+      --radius-lg: 34px;
+      --max: 1180px;
+      --serif: "Zen Old Mincho", serif;
+      --body: "Noto Sans JP", sans-serif;
+      --latin: "Cormorant Garamond", serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(232, 199, 159, 0.22), transparent 34rem),
+        linear-gradient(180deg, var(--paper) 0%, #fbf6ee 48%, var(--paper-deep) 100%);
+      font-family: var(--body);
+      line-height: 1.9;
+      letter-spacing: 0.025em;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      opacity: 0.42;
+      background-image:
+        linear-gradient(rgba(55, 38, 27, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(55, 38, 27, 0.027) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: linear-gradient(to bottom, black, transparent 82%);
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(calc(100% - 40px), var(--max));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      transition: transform 0.35s ease, top 0.35s ease;
+    }
+
+    .nav-shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      width: min(calc(100% - 40px), 1180px);
+      margin-inline: auto;
+      padding: 14px 18px 14px 20px;
+      border: 1px solid rgba(58, 35, 24, 0.14);
+      border-radius: 999px;
+      background: rgba(255, 250, 242, 0.74);
+      box-shadow: 0 12px 34px rgba(45, 29, 19, 0.08);
+      backdrop-filter: blur(18px);
+    }
+
+    .site-header.is-scrolled {
+      top: 10px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: max-content;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(58, 35, 24, 0.18);
+      border-radius: 50%;
+      color: var(--white);
+      background: var(--espresso);
+      box-shadow: inset 0 0 0 5px rgba(255, 250, 242, 0.08);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-text small {
+      color: var(--muted);
+      font-family: var(--latin);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: rgba(33, 24, 19, 0.78);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: -7px;
+      height: 1px;
+      background: var(--amber);
+      transition: right 0.28s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after {
+      right: 0;
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border: 0;
+      border-radius: 50%;
+      color: var(--white);
+      background: var(--espresso);
+      cursor: pointer;
+    }
+
+    .menu-toggle span,
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      display: block;
+      width: 17px;
+      height: 1.5px;
+      background: currentColor;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+    }
+
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      content: "";
+      position: relative;
+    }
+
+    .menu-toggle span::before {
+      top: -6px;
+    }
+
+    .menu-toggle span::after {
+      top: 4px;
+    }
+
+    body.menu-open .menu-toggle span {
+      transform: rotate(45deg);
+    }
+
+    body.menu-open .menu-toggle span::before {
+      transform: translateY(6px) rotate(90deg);
+    }
+
+    body.menu-open .menu-toggle span::after {
+      opacity: 0;
+    }
+
+    .mobile-nav {
+      display: none;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      padding: 144px 0 96px;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -13vw;
+      bottom: -11vw;
+      width: 42vw;
+      height: 42vw;
+      border: 1px solid rgba(181, 121, 58, 0.22);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(340px, 0.78fr);
+      gap: clamp(36px, 7vw, 88px);
+      align-items: center;
+    }
+
+    .hero-copy {
+      padding-top: 36px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 26px;
+      color: var(--amber);
+      font-family: var(--latin);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 46px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .hero h1,
+    .section-title,
+    .about-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      line-height: 1.18;
+    }
+
+    .hero h1 {
+      max-width: 780px;
+      font-size: clamp(3rem, 6.7vw, 6.35rem);
+    }
+
+    .hero h1 .line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .hero h1 .accent {
+      position: relative;
+      display: inline-block;
+      color: var(--espresso);
+    }
+
+    .hero h1 .accent::after {
+      content: "";
+      position: absolute;
+      left: -0.05em;
+      right: -0.05em;
+      bottom: 0.07em;
+      z-index: -1;
+      height: 0.22em;
+      background: linear-gradient(90deg, rgba(181, 121, 58, 0.32), rgba(232, 199, 159, 0.0));
+    }
+
+    .hero-lead {
+      max-width: 640px;
+      margin: 30px 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.5vw, 1.16rem);
+      line-height: 2.1;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 42px;
+    }
+
+    .button {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 24px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+    }
+
+    .button-primary {
+      color: var(--white);
+      background: var(--espresso);
+      box-shadow: 0 14px 28px rgba(58, 35, 24, 0.22);
+    }
+
+    .button-secondary {
+      color: var(--espresso);
+      border: 1px solid rgba(58, 35, 24, 0.2);
+      background: rgba(255, 250, 242, 0.72);
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 36px rgba(58, 35, 24, 0.18);
+    }
+
+    .button svg {
+      transition: transform 0.28s ease;
+    }
+
+    .button:hover svg,
+    .button:focus-visible svg {
+      transform: translateX(4px);
+    }
+
+    .hero-visual-wrap {
+      position: relative;
+      min-height: 560px;
+    }
+
+    .hero-card {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border: 1px solid rgba(58, 35, 24, 0.16);
+      border-radius: 42px;
+      background: var(--espresso);
+      box-shadow: var(--shadow);
+      transform: rotate(1.6deg);
+    }
+
+    .hero-card img {
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.94;
+      filter: saturate(0.88) contrast(1.03);
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 35%, rgba(29, 19, 15, 0.62));
+    }
+
+    .floating-note {
+      position: absolute;
+      left: -34px;
+      bottom: 52px;
+      z-index: 3;
+      width: min(280px, 72vw);
+      padding: 22px 24px;
+      border: 1px solid rgba(58, 35, 24, 0.14);
+      border-radius: 22px;
+      background: rgba(255, 250, 242, 0.88);
+      box-shadow: var(--soft-shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .floating-note span {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--amber);
+      font-family: var(--latin);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .floating-note p {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.65;
+    }
+
+    .section {
+      position: relative;
+      padding: clamp(88px, 12vw, 152px) 0;
+    }
+
+    .section-kicker {
+      display: block;
+      margin-bottom: 14px;
+      color: var(--amber);
+      font-family: var(--latin);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-size: clamp(2.2rem, 5vw, 4.7rem);
+    }
+
+    .section-lead {
+      max-width: 690px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 2.05;
+    }
+
+    .concept-layout {
+      display: grid;
+      grid-template-columns: minmax(300px, 0.78fr) minmax(0, 1fr);
+      gap: clamp(34px, 7vw, 84px);
+      align-items: center;
+    }
+
+    .image-panel {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(58, 35, 24, 0.14);
+      border-radius: 34px;
+      background: var(--white);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .image-panel::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      z-index: 2;
+      border: 1px solid rgba(255, 250, 242, 0.55);
+      border-radius: 25px;
+      pointer-events: none;
+    }
+
+    .image-panel img {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      filter: saturate(0.86) contrast(1.04);
+    }
+
+    .concept-text {
+      position: relative;
+      padding: clamp(8px, 2vw, 28px) 0;
+    }
+
+    .concept-text::before {
+      content: "Concept";
+      position: absolute;
+      top: -48px;
+      right: 0;
+      color: rgba(58, 35, 24, 0.08);
+      font-family: var(--latin);
+      font-size: clamp(4rem, 10vw, 8.5rem);
+      font-weight: 700;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .check-list {
+      display: grid;
+      gap: 14px;
+      margin: 34px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .check-list li {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 17px 0;
+      border-top: 1px solid var(--line);
+      font-weight: 700;
+    }
+
+    .check-icon {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      color: var(--white);
+      background: var(--espresso);
+    }
+
+    .services {
+      background:
+        linear-gradient(rgba(248, 242, 232, 0.84), rgba(248, 242, 232, 0.92)),
+        url("https://d2xsxph8kpxj0f.cloudfront.net/310519663384923944/Lze7Js3d9XhnWaimSkdDnZ/ea-cafe-steam-line-art-75oGmy7GbmToUa9tuzLyQq.webp") center / cover no-repeat;
+      border-block: 1px solid rgba(58, 35, 24, 0.10);
+    }
+
+    .section-heading-row {
+      display: grid;
+      grid-template-columns: minmax(0, 0.86fr) minmax(280px, 0.44fr);
+      gap: 44px;
+      align-items: end;
+      margin-bottom: 56px;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      position: relative;
+      min-height: 390px;
+      padding: 34px 30px 32px;
+      border: 1px solid rgba(58, 35, 24, 0.13);
+      border-radius: 30px;
+      background: rgba(255, 250, 242, 0.82);
+      box-shadow: 0 18px 42px rgba(58, 35, 24, 0.08);
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    .service-card:nth-child(2) {
+      transform: translateY(28px);
+    }
+
+    .service-card:hover,
+    .service-card:focus-within {
+      background: rgba(255, 250, 242, 0.96);
+      box-shadow: 0 26px 54px rgba(58, 35, 24, 0.14);
+      transform: translateY(-8px);
+    }
+
+    .service-card:nth-child(2):hover,
+    .service-card:nth-child(2):focus-within {
+      transform: translateY(18px);
+    }
+
+    .card-number {
+      color: rgba(58, 35, 24, 0.22);
+      font-family: var(--latin);
+      font-size: 4rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .service-icon {
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      margin: 26px 0 30px;
+      border: 1px solid rgba(181, 121, 58, 0.28);
+      border-radius: 18px;
+      color: var(--espresso);
+      background: rgba(232, 199, 159, 0.26);
+    }
+
+    .service-card h3 {
+      margin: 0 0 16px;
+      font-family: var(--serif);
+      font-size: 1.38rem;
+      line-height: 1.45;
+    }
+
+    .service-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 2;
+    }
+
+    .about {
+      color: var(--white);
+      background:
+        radial-gradient(circle at 82% 14%, rgba(181, 121, 58, 0.22), transparent 26rem),
+        linear-gradient(145deg, var(--espresso-2), #342016 68%, #1b110d);
+    }
+
+    .about::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.14;
+      background-image:
+        linear-gradient(rgba(255, 250, 242, 0.11) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 250, 242, 0.08) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+    }
+
+    .about-layout {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(300px, 0.7fr);
+      gap: clamp(40px, 8vw, 90px);
+      align-items: center;
+    }
+
+    .about-title {
+      max-width: 760px;
+      font-size: clamp(2.2rem, 5vw, 4.6rem);
+    }
+
+    .about-text {
+      margin-top: 28px;
+      color: rgba(255, 250, 242, 0.73);
+    }
+
+    .about-text p {
+      margin: 0 0 20px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 36px;
+    }
+
+    .stat {
+      padding: 22px;
+      border: 1px solid rgba(255, 250, 242, 0.14);
+      border-radius: 22px;
+      background: rgba(255, 250, 242, 0.06);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--white);
+      font-family: var(--latin);
+      font-size: 2.6rem;
+      line-height: 1;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 8px;
+      color: rgba(255, 250, 242, 0.58);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .quote-card {
+      position: relative;
+      padding: 34px;
+      border: 1px solid rgba(255, 250, 242, 0.18);
+      border-radius: 32px;
+      background: rgba(255, 250, 242, 0.08);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(16px);
+    }
+
+    .quote-card::before {
+      content: "“";
+      display: block;
+      color: rgba(232, 199, 159, 0.72);
+      font-family: var(--latin);
+      font-size: 6.4rem;
+      line-height: 0.72;
+    }
+
+    .quote-card p {
+      margin: 0;
+      color: rgba(255, 250, 242, 0.82);
+      font-family: var(--serif);
+      font-size: clamp(1.25rem, 2vw, 1.7rem);
+      font-weight: 700;
+      line-height: 1.75;
+    }
+
+    .quote-card small {
+      display: block;
+      margin-top: 26px;
+      color: rgba(255, 250, 242, 0.58);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .process-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+      gap: clamp(36px, 7vw, 82px);
+      align-items: start;
+    }
+
+    .process-list {
+      display: grid;
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .process-item {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 24px;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .process-item .num {
+      color: var(--amber);
+      font-family: var(--latin);
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .process-item h3 {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: 1.32rem;
+    }
+
+    .process-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.95;
+    }
+
+    .information {
+      padding-top: 0;
+    }
+
+    .info-card {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(280px, 0.55fr);
+      gap: 44px;
+      padding: clamp(34px, 6vw, 66px);
+      border: 1px solid rgba(58, 35, 24, 0.13);
+      border-radius: 38px;
+      background: rgba(255, 250, 242, 0.74);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .info-card::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      bottom: -110px;
+      width: 330px;
+      height: 330px;
+      border: 1px solid rgba(181, 121, 58, 0.2);
+      border-radius: 50%;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .info-row svg {
+      width: 44px;
+      height: 44px;
+      padding: 11px;
+      border-radius: 16px;
+      color: var(--espresso);
+      background: rgba(232, 199, 159, 0.3);
+    }
+
+    .info-row h3 {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .info-row p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .side-note {
+      position: relative;
+      z-index: 2;
+      align-self: stretch;
+      padding: 28px;
+      border-radius: 28px;
+      color: var(--white);
+      background: var(--espresso);
+    }
+
+    .side-note span {
+      display: block;
+      margin-bottom: 18px;
+      color: var(--amber-soft);
+      font-family: var(--latin);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .side-note p {
+      margin: 0;
+      color: rgba(255, 250, 242, 0.78);
+      font-size: 0.96rem;
+      line-height: 2;
+    }
+
+    .site-footer {
+      padding: 42px 0 46px;
+      color: rgba(255, 250, 242, 0.72);
+      background: var(--espresso-2);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: min(calc(100% - 40px), var(--max));
+      margin-inline: auto;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--white);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    .copyright {
+      margin: 0;
+      font-family: var(--latin);
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .mobile-nav {
+        position: fixed;
+        top: 86px;
+        left: 20px;
+        right: 20px;
+        z-index: 48;
+        display: grid;
+        gap: 4px;
+        padding: 20px;
+        border: 1px solid rgba(58, 35, 24, 0.14);
+        border-radius: 28px;
+        background: rgba(255, 250, 242, 0.94);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(20px);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: opacity 0.28s ease, visibility 0.28s ease, transform 0.28s ease;
+      }
+
+      body.menu-open .mobile-nav {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .mobile-nav a {
+        padding: 14px 12px;
+        border-bottom: 1px solid rgba(58, 35, 24, 0.08);
+        font-weight: 800;
+      }
+
+      .hero-grid,
+      .concept-layout,
+      .section-heading-row,
+      .about-layout,
+      .process-layout,
+      .info-card {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 126px;
+      }
+
+      .hero-visual-wrap {
+        min-height: 440px;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card,
+      .service-card:nth-child(2),
+      .service-card:nth-child(2):hover,
+      .service-card:nth-child(2):focus-within {
+        min-height: auto;
+        transform: none;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container,
+      .footer-inner {
+        width: min(calc(100% - 28px), var(--max));
+      }
+
+      .nav-shell {
+        width: min(calc(100% - 28px), 1180px);
+        padding: 10px 10px 10px 14px;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+      }
+
+      .brand-text small {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.5rem, 11.5vw, 3.8rem);
+      }
+
+      .hero h1 .line {
+        white-space: normal;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .hero-visual-wrap {
+        min-height: 350px;
+      }
+
+      .hero-card {
+        border-radius: 28px;
+      }
+
+      .floating-note {
+        left: 16px;
+        right: 16px;
+        bottom: 20px;
+        width: auto;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .process-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .info-card {
+        padding: 28px 22px;
+        border-radius: 28px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-shell" aria-label="メインナビゲーション">
+      <a class="brand" href="#top" aria-label="EAカフェ トップへ戻る">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v4a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V9a1 1 0 0 1 1-1h13Z"/><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M6 2v2"/></svg>
+        </span>
+        <span class="brand-text">
+          <span>EAカフェ</span>
+          <small>SNS Consulting</small>
+        </span>
+      </a>
+      <div class="nav-links" aria-label="ページ内リンク">
+        <a href="#concept">Concept</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#process">Process</a>
+        <a href="#access">Access</a>
+      </div>
+      <button class="menu-toggle" type="button" aria-label="メニューを開閉する" aria-controls="mobileNav" aria-expanded="false">
+        <span aria-hidden="true"></span>
+      </button>
+    </nav>
+    <div class="mobile-nav" id="mobileNav" aria-label="モバイルナビゲーション">
+      <a href="#concept">Concept</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#process">Process</a>
+      <a href="#access">Access</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">SNS Consulting Service</span>
+          <h1 id="heroTitle"><span class="line">その発信を、</span><span class="line"><span class="accent">価値</span>に変える。</span></h1>
+          <p class="hero-lead">
+            EAカフェは、SNSを通じて企業や個人事業主の想いを形にし、ファンとの繋がりを育てるコンサルティング・パートナーです。カフェで談笑するように、事業の未来を言葉にし、届け方を一緒に整えていきます。
+          </p>
+          <div class="hero-actions" aria-label="主要リンク">
+            <a class="button button-primary" href="#services">
+              サービスを見る
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a class="button button-secondary" href="#about">代表について</a>
+          </div>
+        </div>
+        <div class="hero-visual-wrap reveal" aria-hidden="true">
+          <figure class="hero-card">
+            <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663384923944/Lze7Js3d9XhnWaimSkdDnZ/ea-cafe-hero-craft-modernism-Fn982FPV8LoaPuVa7MeSBA.webp" alt="コーヒーと戦略ノートのある落ち着いたカフェテーブル" />
+          </figure>
+          <div class="floating-note">
+            <span>EA Method</span>
+            <p>本質を見極め、続けられる発信へ。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="concept" aria-labelledby="conceptTitle">
+      <div class="container concept-layout">
+        <figure class="image-panel reveal">
+          <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663384923944/Lze7Js3d9XhnWaimSkdDnZ/ea-cafe-consulting-desk-PUtiSC3LiiYRaYyHzevPzC.webp" alt="SNS戦略を練るためのノートとコーヒーが置かれたデスク" />
+        </figure>
+        <div class="concept-text reveal">
+          <span class="section-kicker">Concept</span>
+          <h2 class="section-title" id="conceptTitle">アイデアを、静かに醸造する場所。</h2>
+          <p class="section-lead">
+            「EA」は「Essential（本質的）」と「Aspiration（向上心）」の頭文字です。単なるフォロワー獲得や見た目の良さだけを追うのではなく、お客様の事業の本質を見極め、長く続けられる発信の形へ落とし込みます。
+          </p>
+          <ul class="check-list" aria-label="EAカフェの特徴">
+            <li><span class="check-icon" aria-hidden="true">✓</span><span>ビジネスの強みを引き出す独自分析</span></li>
+            <li><span class="check-icon" aria-hidden="true">✓</span><span>継続可能なSNS運用フローの構築</span></li>
+            <li><span class="check-icon" aria-hidden="true">✓</span><span>ターゲットに深く届くコンテンツ企画</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services" aria-labelledby="servicesTitle">
+      <div class="container">
+        <div class="section-heading-row reveal">
+          <div>
+            <span class="section-kicker">Services</span>
+            <h2 class="section-title" id="servicesTitle">発信の迷いを戦略へ変える</h2>
+          </div>
+          <p class="section-lead">
+            SNS運用の戦略立案から実行支援まで、お客様の状況に合わせて必要な部分を丁寧に整えます。
+          </p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card reveal">
+            <div class="card-number">01</div>
+            <div class="service-icon" aria-hidden="true">
+              <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+            </div>
+            <h3>SNS戦略立案</h3>
+            <p>
+              市場調査、競合分析、ターゲット選定を行い、ブランドがSNSで選ばれるためのロードマップを作成します。
+            </p>
+          </article>
+          <article class="service-card reveal">
+            <div class="card-number">02</div>
+            <div class="service-icon" aria-hidden="true">
+              <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a4 4 0 0 1-4 4H7l-4 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg>
+            </div>
+            <h3>コンテンツ企画・監修</h3>
+            <p>
+              ユーザーの心を動かす投稿アイデアやデザインの方向性を整え、質の高いアウトプットを支援します。
+            </p>
+          </article>
+          <article class="service-card reveal">
+            <div class="card-number">03</div>
+            <div class="service-icon" aria-hidden="true">
+              <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>アカウント運用診断</h3>
+            <p>
+              既存アカウントを分析し、数値データと投稿内容の両面から改善点を整理します。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="aboutTitle">
+      <div class="container about-layout">
+        <div class="reveal">
+          <span class="section-kicker">Representative</span>
+          <h2 class="about-title" id="aboutTitle">横山 高宏<br />Takahiro Yokoyama</h2>
+          <div class="about-text">
+            <p>
+              愛知県を拠点に活動するSNSコンサルタント。企業の広報担当や個人事業主が抱える「発信の悩み」を解決するため、実践的で成果につながるコンサルティングを提供しています。
+            </p>
+            <p>
+              デジタルなツールを扱うからこそ、アナログな対話を大切にする。そんな姿勢で、クライアント一人ひとりの事業に寄り添う伴走型支援を行います。
+            </p>
+          </div>
+          <div class="stats" aria-label="実績の概要">
+            <div class="stat"><strong>100+</strong><span>Clients Supported</span></div>
+            <div class="stat"><strong>5+</strong><span>Years Experience</span></div>
+          </div>
+        </div>
+        <aside class="quote-card reveal" aria-label="EAカフェの信念">
+          <p>
+            カフェで一杯のコーヒーを飲むように、事業の本音を話せる時間から、発信の輪郭は見えてきます。
+          </p>
+          <small>EA CAFE Philosophy</small>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="process" aria-labelledby="processTitle">
+      <div class="container process-layout">
+        <div class="reveal">
+          <span class="section-kicker">Process</span>
+          <h2 class="section-title" id="processTitle">相談から実行まで、無理なく進める</h2>
+          <p class="section-lead">
+            はじめてSNS運用を見直す方にも分かりやすいように、現状整理、戦略設計、運用改善の順で丁寧に進めます。
+          </p>
+        </div>
+        <div class="process-list reveal">
+          <article class="process-item">
+            <div class="num">Step 01</div>
+            <div>
+              <h3>現状の棚卸し</h3>
+              <p>事業の強み、既存アカウント、顧客像、投稿の悩みを整理します。</p>
+            </div>
+          </article>
+          <article class="process-item">
+            <div class="num">Step 02</div>
+            <div>
+              <h3>届け方の設計</h3>
+              <p>ターゲットに合わせて、投稿テーマ、導線、トーン、継続方法を設計します。</p>
+            </div>
+          </article>
+          <article class="process-item">
+            <div class="num">Step 03</div>
+            <div>
+              <h3>改善の伴走</h3>
+              <p>運用状況を確認しながら、次の投稿や改善施策へつなげます。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section information" id="access" aria-labelledby="accessTitle">
+      <div class="container">
+        <div class="info-card reveal">
+          <div>
+            <span class="section-kicker">Access / Information</span>
+            <h2 class="section-title" id="accessTitle">愛知県から全国へ</h2>
+            <div class="info-list">
+              <div class="info-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div>
+                  <h3>Office Location</h3>
+                  <p>〒448-0003 愛知県刈谷市<br />詳細な住所はお打ち合わせ時にお伝えしております。</p>
+                </div>
+              </div>
+              <div class="info-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v4a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V9a1 1 0 0 1 1-1h13Z"/><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M6 2v2"/></svg>
+                <div>
+                  <h3>屋号</h3>
+                  <p>EAカフェ</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <aside class="side-note">
+            <span>Online Meeting</span>
+            <p>
+              愛知県内を中心に活動しておりますが、Zoom等を利用したオンラインコンサルティングは全国対応可能です。まずは現在の発信状況を整理するところから始められます。
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v4a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V9a1 1 0 0 1 1-1h13Z"/><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M6 2v2"/></svg>
+        </span>
+        <span>EA CAFE</span>
+      </div>
+      <p class="copyright">© <span id="year"></span> EA CAFE / Takahiro Yokoyama. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    /*
+      Design Philosophy: Japanese Craft Modernism.
+      JavaScript is intentionally minimal: only smooth header behavior, accessible mobile navigation,
+      and calm reveal transitions to support the handcrafted editorial experience.
+    */
+
+    const header = document.getElementById('siteHeader');
+    const menuButton = document.querySelector('.menu-toggle');
+    const mobileLinks = document.querySelectorAll('.mobile-nav a');
+    const revealItems = document.querySelectorAll('.reveal');
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const syncHeader = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 20);
+    };
+
+    syncHeader();
+    window.addEventListener('scroll', syncHeader, { passive: true });
+
+    menuButton.addEventListener('click', () => {
+      const isOpen = document.body.classList.toggle('menu-open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    mobileLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        document.body.classList.remove('menu-open');
+        menuButton.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16 });
+
+    revealItems.forEach((item) => observer.observe(item));
+  </script>
+</body>
+</html>
